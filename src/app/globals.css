@@ -1,26 +1,109 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Bayt Solution Design System tokens (project/tokens.css), mapped into Tailwind.
+ * Primary = Indigo, Secondary = Royal Gold, Tertiary = Slant Gray.
+ */
+@theme {
+  --color-primary-50: #e8e7ff;
+  --color-primary-100: #c7c5ff;
+  --color-primary-200: #9e9af0;
+  --color-primary-300: #746fd2;
+  --color-primary-400: #4f4ab4;
+  --color-primary-500: #363196;
+  --color-primary-600: #231e78;
+  --color-primary-700: #140f5f;
+  --color-primary-800: #0e094b;
+  --color-primary-900: #0c0644;
+
+  --color-gold-50: #fffde7;
+  --color-gold-100: #fff8c4;
+  --color-gold-200: #fded8a;
+  --color-gold-300: #f5d030;
+  --color-gold-400: #d4a017;
+  --color-gold-500: #c4920d;
+  --color-gold-600: #b8860b;
+  --color-gold-700: #956a08;
+  --color-gold-800: #6b4c05;
+  --color-gold-900: #3d2b02;
+
+  --color-gray-0: #f4f4f8;
+  --color-gray-100: #e2e2ea;
+  --color-gray-200: #c4c4d2;
+  --color-gray-300: #9f9fb4;
+  --color-gray-400: #7a7a96;
+  --color-gray-500: #5e5e7a;
+  --color-gray-600: #474762;
+  --color-gray-700: #33334a;
+  --color-gray-800: #222234;
+  --color-gray-900: #141420;
+
+  /* Semantic roles */
+  --color-surface: #ffffff;
+  --color-surface-raised: #f4f4f8;
+  --color-ink: #141420;
+  --color-ink-muted: #5e5e7a;
+  --color-line: #e2e2ea;
+  --color-line-strong: #7a7a96;
+  --color-brand: #363196;
+  --color-brand-hover: #231e78;
+  --color-brand-soft: #e8e7ff;
+  --color-brand-strong: #0e094b;
+  --color-accent: #f5d030;
+  --color-on-accent: #141420;
+  --color-accent-text: #956a08;
+  --color-focus: #746fd2;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+
+  --font-heading: var(--font-montserrat), var(--font-arabic), system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-body: var(--font-poppins), var(--font-arabic), system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-ui: var(--font-inter), var(--font-arabic), system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+}
+
+/* Arabic reads better without the Latin heading tracking and with a touch more line height */
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3 {
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Dotted world-map texture used behind the network section */
+.bg-dots {
+  background-image: radial-gradient(rgba(232, 231, 255, 0.18) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+@keyframes dash {
+  to { stroke-dashoffset: -40; }
+}
+.route-line {
+  stroke-dasharray: 6 6;
+  animation: dash 2.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-line { animation: none; }
+  html { scroll-behavior: auto; }
 }
